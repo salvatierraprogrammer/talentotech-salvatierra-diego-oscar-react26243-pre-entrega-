@@ -35,6 +35,9 @@ const Header = () => {
             <>
               {user.rol === 'admin' && (
                 <>
+                 <li>
+                <Link to="/admin/cupones" className={styles.enlace}>Gestión de Cupones</Link>
+              </li>
                   <li><Link to="/alta">Nuevo Producto</Link></li>
                   <li><Link to="/gestion">Gestión</Link></li>
                 </>

@@ -12,7 +12,7 @@ import AccesoDenegado from "./components/AccesoDenegado/AccesoDenegado";
 import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute.jsx";
 import Perfil from "./components/Perfil/Perfil.jsx";   
 import Inicio from "./pages/Inicio"
-
+import GestionCupones from "./components/Gestion/GestionCupones"
 function App() {
   return (
     <Routes>
@@ -26,6 +26,7 @@ function App() {
         <Route
     path="/acceso-denegado"
     element={<AccesoDenegado />}
+
 />
         <Route
     path="/gestion"
@@ -43,7 +44,16 @@ function App() {
             <Perfil />
         </ProtectedRoute>
     }
+    
 />
+  <Route
+            path="/admin/cupones"
+            element={
+              <ProtectedRoute rolesPermitidos={["admin"]}>
+                <GestionCupones />
+              </ProtectedRoute>
+            }
+          />
       </Route>
     </Routes>
   );

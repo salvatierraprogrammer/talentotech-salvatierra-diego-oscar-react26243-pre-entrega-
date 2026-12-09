@@ -51,8 +51,18 @@ const GestionCupones = () => {
       return;
     }
 
-    if (Number.isNaN(porcentajeNum) || porcentajeNum <= 0 || porcentajeNum > 100) {
+    if (
+      Number.isNaN(porcentajeNum) ||
+      porcentajeNum <= 0 ||
+      porcentajeNum > 100
+    ) {
       alert("Ingresá un porcentaje válido entre 1 y 100.");
+      return;
+    }
+
+    const yaExiste = cupones.some((c) => c.codigo === codigoLimpio);
+    if (yaExiste) {
+      alert(`El cupón "${codigoLimpio}" ya existe.`);
       return;
     }
 
@@ -64,8 +74,6 @@ const GestionCupones = () => {
       };
 
       const docCreado = await addDoc(cuponesRef, nuevoCupon);
-
-      
       setCupones((prev) => [...prev, { id: docCreado.id, ...nuevoCupon }]);
       setCodigo("");
       setDescuento("");
@@ -85,8 +93,7 @@ const GestionCupones = () => {
     if (!confirma) return;
 
     try {
-      const cuponDocRef = doc(db, "cupones", id);
-      await deleteDoc(cuponDocRef);
+      await deleteDoc(doc(db, "cupones", id));
       setCupones((prev) => prev.filter((item) => item.id !== id));
     } catch (error) {
       console.error("Error al eliminar el cupón:", error);
@@ -104,7 +111,7 @@ const GestionCupones = () => {
           <input
             id="codigoCupon"
             type="text"
-            placeholder="Ej: ARTESANO15"
+            placeholder="Ej: VIAJE2027"
             value={codigo}
             onChange={(e) => setCodigo(e.target.value)}
             required
