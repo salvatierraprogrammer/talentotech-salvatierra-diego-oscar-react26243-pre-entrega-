@@ -1,4 +1,3 @@
-
 .header {
     display: flex;
     justify-content: space-between;
@@ -9,10 +8,24 @@
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
 }
 
-.header h1 {
+/* Contenedor para apilar logo y título verticalmente */
+.containerImg {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centra el logo y el texto horizontalmente */
+    gap: 8px; /* Espacio entre el logo y el título */
+}
+
+.containerImg img {
+    height: 60px; /* Ajusta el tamaño de tu logo según prefieras */
+    width: auto;
+}
+
+.containerImg h1 {
     margin: 0;
-    font-size: 28px;
+    font-size: 20px; /* Reducido un poco para que armonice mejor debajo del logo */
     font-weight: bold;
+    text-align: center;
 }
 
 .nav {
@@ -39,7 +52,7 @@
 @media (max-width: 600px) {
     .header {
         flex-direction: column;
-        gap: 15px;
+        gap: 20px;
         padding: 20px;
     }
 

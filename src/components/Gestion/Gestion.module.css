@@ -1,0 +1,41 @@
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem;
+}
+
+.container h2 {
+    margin: 0 0 1.5rem;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #1f2937;
+    border-bottom: 2px solid #e5e7eb;
+    padding-bottom: 0.75rem;
+}
+
+.estado {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 1rem 1.25rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    text-align: center;
+    background-color: #f3f4f6;
+    color: #374151;
+}
+
+.error {
+    background-color: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 1.25rem 0.85rem;
+    }
+
+    .container h2 {
+        font-size: 1.4rem;
+    }
+}

@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from "react";
+import Item from "../Item/Item.jsx"; // Importamos tu componente de tarjeta
+import styles from "./Productos.module.css"; // Usa los estilos de la grilla
 
 function Productos({ Mensaje }) {
   const [productos, setProductos] = useState([]);
@@ -8,40 +10,34 @@ function Productos({ Mensaje }) {
   useEffect(() => {
     fetch("/data/productos.json")
       .then((respuesta) => {
-        if (!respuesta.ok) {
-          throw new Error("No se pudo cargar la información de los productos");
-        }
+        if (!respuesta.ok) throw new Error("No se pudo cargar la información");
         return respuesta.json();
       })
-      .then((datos) => {
-        setProductos(datos);
-      })
-      .catch((error) => {
-        setError(error.message);
-      })
-      .finally(() => {
-        setCargando(false);
-      });
+      .then((datos) => setProductos(datos))
+      .catch((error) => setError(error.message))
+      .finally(() => setCargando(false));
   }, []);
-  if (cargando) {
-    return <p>Cargando productos, por favor espere...</p>;
-  }
-  if (error) {
-    return <p>Error: {error}</p>;
-  }
+
+  if (cargando) return <p>Cargando productos, por favor espere...</p>;
+  if (error) return <p>Error: {error}</p>;
+
   return (
-    <div>
-      <h1>{Mensaje}</h1>
-      <ul>
+    <div className={styles.container}>
+      <h1 className={styles.titulo}>{Mensaje}</h1>
+      <div className={styles.grilla}>
         {productos.map((producto) => (
-          <li key={producto.id}>
-            <h2>{producto.nombre}</h2>
-            <img src={producto.imagen} alt={producto.nombre} width="150" />
-            <p>Precio: ${producto.precio}</p>
-          </li>
+          <Item 
+            key={producto.id}
+            id={producto.id}
+            nombre={producto.nombre}
+            precio={producto.precio}
+            stock={producto.stock}
+            imagen={producto.imagen}
+          />
         ))}
-      </ul>
+      </div>
     </div>
   );
 }
+
 export default Productos;

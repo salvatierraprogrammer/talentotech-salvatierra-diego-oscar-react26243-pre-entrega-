@@ -1,0 +1,160 @@
+.detalleContainer {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 0 20px;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.linkVolver {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: #2d6a4f;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.linkVolver:hover {
+  color: #1b4332;
+}
+
+.layoutCard {
+  display: flex;
+  background-color: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+}
+
+.colImagen {
+  flex: 1.2;
+  min-height: 450px;
+}
+
+.colImagen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.colInfo {
+  flex: 1;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.duracionTag {
+  background-color: #e8f8f5;
+  color: #2d6a4f;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  align-self: flex-start;
+  margin-bottom: 15px;
+}
+
+.colInfo h1 {
+  margin: 0 0 10px 0;
+  color: #1b4332;
+  font-size: 2.2rem;
+  font-weight: 800;
+}
+
+.precio {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #d62828;
+  margin: 0 0 20px 0;
+}
+
+.descripcion {
+  color: #4a5568;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  margin: 0 0 25px 0;
+}
+
+.seccionServicios {
+  margin-bottom: 25px;
+}
+
+.seccionServicios h3, .seccionItinerario h3 {
+  margin: 0 0 10px 0;
+  color: #1b4332;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.seccionServicios ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.seccionServicios li {
+  color: #4a5568;
+  margin-bottom: 6px;
+  font-size: 0.95rem;
+}
+
+.seccionItinerario p {
+  color: #718096;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  background-color: #f7fafc;
+  padding: 12px;
+  border-radius: 8px;
+  margin: 0 0 20px 0;
+}
+
+.stock {
+  font-size: 0.95rem;
+  color: #4a5568;
+  margin: 0;
+}
+
+/* Contenedor de Error */
+.errorContainer {
+  text-align: center;
+  padding: 60px 20px;
+  max-width: 500px;
+  margin: 60px auto;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.errorContainer h2 {
+  color: #d62828;
+  margin-bottom: 10px;
+}
+
+.btnVolver {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 10px 20px;
+  background-color: #2d6a4f;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+/* Diseño responsivo para pantallas medianas y chicas */
+@media (max-width: 850px) {
+  .layoutCard {
+    flex-direction: column;
+  }
+  
+  .colImagen {
+    min-height: 300px;
+  }
+
+  .colInfo {
+    padding: 25px;
+  }
+}
