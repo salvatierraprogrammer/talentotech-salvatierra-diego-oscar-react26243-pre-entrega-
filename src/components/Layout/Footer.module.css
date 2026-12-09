@@ -1,5 +1,5 @@
 .footer {
-  background-color: #8DE2D6;
+    background-color: #1b4332;
   padding: 16px;
   text-align: center;
   margin-top: 20px;
@@ -9,4 +9,6 @@
 .footer p {
   margin: 0;
   font-size: 14px;
+  color: white;
+  
 }   
