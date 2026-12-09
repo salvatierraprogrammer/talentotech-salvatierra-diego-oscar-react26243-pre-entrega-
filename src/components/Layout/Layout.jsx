@@ -1,19 +1,19 @@
 import React from 'react';
-import { Outlet } from 'react-router-dom'; // 1. Importamos Outlet
+import { Outlet } from 'react-router-dom';
 import Header from './Header.jsx';
 import Footer from './Footer.jsx';
+import styles from './Layout.module.css';
 
 const Layout = () => {
   return (
-   <div>
-    <Header />
-    <main>
-        {/* 2. Reemplazamos {children} por <Outlet /> */}
+    <div className={styles.layout}>
+      <Header />
+      <main className={styles.main}>
         <Outlet />
-    </main>
-    <Footer />
-   </div>
+      </main>
+      <Footer />
+    </div>
   );
 };
 
-export default Layout;
+export default Layout;   

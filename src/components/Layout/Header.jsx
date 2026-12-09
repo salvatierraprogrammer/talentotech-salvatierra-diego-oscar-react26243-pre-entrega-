@@ -23,7 +23,7 @@ const Header = () => {
         <ul className={styles.nav}>
           <li><Link to="/">Inicio</Link></li>
           <li><Link to="/destacados">Destacados</Link></li>
-          <li><Link to="/nosotros">Nosotros</Link></li>
+        
           <li><Link to="/productos">Productos</Link></li>
           <li>
             <Link to="/carrito">

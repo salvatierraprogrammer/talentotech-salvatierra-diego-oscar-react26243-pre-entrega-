@@ -1,7 +1,7 @@
-// src/components/Login/Login.jsx
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import styles from './Login.module.css';
 
 const Login = () => {
   const { login, signup } = useAuth();
@@ -15,7 +15,6 @@ const Login = () => {
     e.preventDefault();
     login(email, password)
       .then((userCredential) => {
-        console.log("Usuario logueado:", userCredential.user);
         navigate('/');
       })
       .catch((error) => {
@@ -27,7 +26,6 @@ const Login = () => {
     e.preventDefault();
     signup(email, password)
       .then((userCredential) => {
-        console.log("Usuario registrado:", userCredential.user);
         alert("¡Registro exitoso!");
         navigate('/');
       })
@@ -46,7 +44,7 @@ const Login = () => {
   };
 
   return (
-    <div>
+    <div className={styles.container}>
       <h2>{isRegister ? "Registrarse" : "Iniciar Sesión"}</h2>
       <form onSubmit={handleSubmit}>
         <input
@@ -63,7 +61,9 @@ const Login = () => {
           value={password}
           onChange={(e) => setPassword(e.target.value)}
         />
-        <button type="submit">{isRegister ? "Registrarse" : "Ingresar"}</button>
+        <button type="submit">
+          {isRegister ? "Registrarse" : "Ingresar"}
+        </button>
       </form>
 
       <p>

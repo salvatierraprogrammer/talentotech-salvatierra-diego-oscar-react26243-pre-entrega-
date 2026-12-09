@@ -1,0 +1,41 @@
+.container {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.topSection {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.imgDestacado {
+  width: 400px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.texto {
+  max-width: 400px;
+  text-align: left;
+}
+
+.btnDestacados {
+  padding: 12px 32px;
+  font-size: 1rem;
+  font-weight: bold;
+  background-color: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btnDestacados:hover {
+  background-color: #1d4ed8;
+}   

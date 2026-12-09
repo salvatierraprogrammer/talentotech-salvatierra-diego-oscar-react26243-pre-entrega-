@@ -11,12 +11,13 @@ import Login from './components/Login/Login';
 import AccesoDenegado from "./components/AccesoDenegado/AccesoDenegado";
 import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute.jsx";
 import Perfil from "./components/Perfil/Perfil.jsx";   
+import Inicio from "./pages/Inicio"
 
 function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
-        <Route path="/" element={<h1>Página de Inicio</h1>} />
+        <Route path="/" element={<Inicio />} />
         <Route path="/productos" element={<ItemListContainer Mensaje={"Productos destacados"} />} />
         <Route path="/destacados" element={<ItemListContainer Mensaje={"Todos los productos"} />} />
         <Route path="/alta" element={<FormularioContainer />} />

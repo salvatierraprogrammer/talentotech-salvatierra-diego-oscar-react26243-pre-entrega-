@@ -1,64 +1,88 @@
 .header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background-color: #2d6a4f;
-    padding: 15px 30px;
-    color: white;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #2d6a4f;
+  padding: 15px 30px;
+  color: white;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
 }
 
-/* Contenedor para apilar logo y título verticalmente */
 .containerImg {
-    display: flex;
-    flex-direction: column;
-    align-items: center; /* Centra el logo y el texto horizontalmente */
-    gap: 8px; /* Espacio entre el logo y el título */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
 }
 
 .containerImg img {
-    height: 60px; /* Ajusta el tamaño de tu logo según prefieras */
-    width: auto;
-}
-
-.containerImg h1 {
-    margin: 0;
-    font-size: 20px; /* Reducido un poco para que armonice mejor debajo del logo */
-    font-weight: bold;
-    text-align: center;
+  height: 60px;
+  width: auto;
 }
 
 .nav {
-    display: flex;
-    align-items: center;
-    gap: 25px;
-    list-style: none;
-    margin: 0;
-    padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
 .nav li {
-    cursor: pointer;
-    font-size: 16px;
-    font-weight: 500;
-    transition: color 0.3s ease;
+  font-size: 16px;
+  font-weight: 500;
 }
 
-.nav li:hover {
-    color: #b7e4c7;
+/* ← FALTO ESTO: resetear los links */
+.nav a {
+  color: white;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.nav a:hover {
+  color: #b7e4c7;
+}
+
+/* ← FALTO ESTO: badge del carrito */
+.badge {
+  background-color: #e63946;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 50%;
+  margin-left: 4px;
+}
+
+/* ← FALTO ESTO: botón cerrar sesión */
+.nav button {
+  background: none;
+  border: 1px solid white;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s ease;
+}
+
+.nav button:hover {
+  background-color: rgba(255, 255, 255, 0.15);
 }
 
 /* Adaptación a celulares */
 @media (max-width: 600px) {
-    .header {
-        flex-direction: column;
-        gap: 20px;
-        padding: 20px;
-    }
+  .header {
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+  }
 
-    .nav {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 15px;
-    }
-}
+  .nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+}   
