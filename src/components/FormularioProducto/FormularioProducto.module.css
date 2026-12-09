@@ -1,16 +1,124 @@
+/* src/components/FormularioProducto/FormularioProducto.module.css */
 .formulario {
     display: flex;
     flex-direction: column;
+    width: 100%;
     max-width: 24rem;
-    margin: 3rem auto;
+    margin: 0 auto;
     padding: 1.5rem;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    gap: 16px;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    gap: 1rem;
+    box-sizing: border-box;
+}
+
+.formulario h3 {
+    margin: 0 0 0.25rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #1f2937;
 }
 
 .formulario div {
     display: flex;
     flex-direction: column;
-    gap: 0.25rem;
+    gap: 0.35rem;
+}
+
+.formulario label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #374151;
+}
+
+.formulario input[type="text"],
+.formulario input[type="number"],
+.formulario input[type="url"],
+.formulario textarea {
+    width: 100%;
+    padding: 0.55rem 0.75rem;
+    font-size: 0.95rem;
+    font-family: inherit;
+    color: #111827;
+    background-color: #f9fafb;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    box-sizing: border-box;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.formulario input:focus,
+.formulario textarea:focus {
+    outline: none;
+    background-color: #ffffff;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.formulario input:disabled {
+    background-color: #e5e7eb;
+    color: #6b7280;
+    cursor: not-allowed;
+}
+
+.formulario textarea {
+    min-height: 84px;
+    resize: vertical;
+}
+
+/* Fila del checkbox "Producto en oferta" */
+.formulario div:has(input[type="checkbox"]) {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.25rem 0;
+}
+
+.formulario div:has(input[type="checkbox"]) label {
+    margin: 0;
+    cursor: pointer;
+}
+
+.formulario input[type="checkbox"] {
+    width: 1.15rem;
+    height: 1.15rem;
+    accent-color: #2563eb;
+    cursor: pointer;
+    margin: 0;
+}
+
+/* Botón principal (Guardar / Actualizar) */
+.formulario button[type="submit"] {
+    margin-top: 0.25rem;
+    padding: 0.65rem 1rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #ffffff;
+    background-color: #111827;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.formulario button[type="submit"]:hover {
+    background-color: #1f2937;
+}
+
+/* Botón secundario (Cancelar edición) */
+.formulario button[type="button"] {
+    padding: 0.6rem 1rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #374151;
+    background-color: #f3f4f6;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.formulario button[type="button"]:hover {
+    background-color: #e5e7eb;
 }

@@ -1,16 +1,38 @@
+/* src/components/Gestion/Gestion.module.css */
 .container {
     max-width: 1200px;
     margin: 0 auto;
     padding: 2rem 1.25rem;
 }
 
-.container h2 {
+.titulo {
     margin: 0 0 1.5rem;
     font-size: 1.75rem;
     font-weight: 700;
     color: #1f2937;
     border-bottom: 2px solid #e5e7eb;
     padding-bottom: 0.75rem;
+}
+
+.contenido {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 2rem;
+    align-items: start;
+}
+
+.panelListado {
+    min-width: 0;
+}
+
+.panelFormulario {
+    position: sticky;
+    top: 1.5rem;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 1.25rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
 .estado {
@@ -30,12 +52,22 @@
     border: 1px solid #fecaca;
 }
 
+@media (max-width: 900px) {
+    .contenido {
+        grid-template-columns: 1fr;
+    }
+
+    .panelFormulario {
+        position: static;
+    }
+}
+
 @media (max-width: 600px) {
     .container {
         padding: 1.25rem 0.85rem;
     }
 
-    .container h2 {
+    .titulo {
         font-size: 1.4rem;
     }
 }
